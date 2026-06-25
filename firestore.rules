@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─────────────────────────────────────────────────────────────
+    // ACCESS CONTROL CHOICE — pick ONE block below, delete the other.
+    // ─────────────────────────────────────────────────────────────
+
+    // OPTION A — Open (anyone with the URL can read AND edit).
+    // Simplest. Fine for a small group of trusted people who all share
+    // the link. Anyone who has the URL can change data, so don't post
+    // the link publicly.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+
+    // OPTION B — Read-only public, no edits from the web.
+    // Everyone can VIEW; nobody can edit through the app. You'd make
+    // changes yourself from the Firebase console. Uncomment to use,
+    // and delete Option A above.
+    // match /{document=**} {
+    //   allow read: if true;
+    //   allow write: if false;
+    // }
+
+    // Want real sign-in (each editor logs in with email/password or
+    // Google) so only approved people can edit? Tell me and I'll add a
+    // login gate to the app plus the matching `allow ... if request.auth != null` rules.
+  }
+}
